@@ -410,9 +410,9 @@ main{ display:block; }
 }
 
 .hero h1{
-  font-size: clamp(2.8rem, 8.6vw, 7rem);
-  max-width: 75vw;
-  margin-left:auto; margin-right:auto;
+  align-self: stretch;
+  width: 100%;
+  font-size: clamp(3rem, 9.5vw, 8rem);
   color: var(--white);
   overflow:hidden;
   text-align:center;
@@ -479,19 +479,6 @@ main{ display:block; }
 .hero-card .ico svg{ width:18px; height:18px; }
 .hero-card strong{ display:block; font-family:var(--font-display); text-transform:uppercase; letter-spacing:.03em; font-size:.95rem; color:var(--white); }
 .hero-card small{ color: rgba(255,255,255,.6); font-size:.83rem; }
-
-.hero-scroll{
-  position:absolute; bottom: clamp(1.4rem,3vw,2.4rem); left:50%; transform:translateX(-50%);
-  display:flex; flex-direction:column; align-items:center; gap:.6rem;
-  font-family: var(--font-mono); font-size:.68rem; letter-spacing:.2em; text-transform:uppercase;
-  color: rgba(255,255,255,.55); z-index:2;
-}
-.hero-scroll .stick{ width:1px; height:34px; background: linear-gradient(var(--gold), transparent); position:relative; overflow:hidden; }
-.hero-scroll .stick::after{
-  content:""; position:absolute; top:-34px; left:0; width:100%; height:34px; background: var(--gold);
-  animation: stickmove 1.8s ease-in-out infinite;
-}
-@keyframes stickmove{ 0%{ top:-34px;} 100%{ top:34px; } }
 
 @media (max-width: 640px){
   .hero-card ul{ gap:1.25rem; }
