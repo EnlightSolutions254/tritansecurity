@@ -285,6 +285,7 @@ main{ display:block; }
   align-items:center; justify-content:center;
   border:1px solid rgba(255,255,255,.25);
 }
+.nav-call--mobile{ display:none; }
 .nav-toggle span, .nav-toggle::before, .nav-toggle::after{
   content:""; display:block; width:18px; height:2px; background:var(--white);
   transition: transform .3s var(--ease), opacity .3s var(--ease);
@@ -292,7 +293,7 @@ main{ display:block; }
 .nav-toggle span{ margin: 4px 0; }
 .nav-toggle[aria-expanded="true"]{ }
 
-@media (max-width: 900px){
+@media (max-width: 1080px){
   .nav-links, .nav-call{ display:none; }
   .nav-toggle{ display:flex; }
   .nav-cta .btn--sm{ display:none; }
@@ -311,8 +312,19 @@ main{ display:block; }
   }
   .mobile-nav a[aria-current="page"]{ color: var(--gold); }
   .mobile-nav .btn{ margin-top:1rem; }
+
+  /* quick-call button replaces the hidden desktop call link */
+  .nav-call--mobile{
+    display:flex; align-items:center; justify-content:center;
+    width:42px; height:42px; border-radius:50%;
+    border:1px solid rgba(255,255,255,.25); color:var(--gold);
+  }
+  .nav-call--mobile svg{ width:18px; height:18px; }
 }
-@media (min-width: 901px){ .mobile-nav{ display:none; } }
+@media (min-width: 1081px){
+  .mobile-nav{ display:none; }
+  .nav-call--mobile{ display:none; }
+}
 
 /* -------------------------------- Hero ------------------------------------ */
 .hero{
@@ -530,7 +542,7 @@ main{ display:block; }
 }
 
 @media (max-width:640px){
-  .hg-item img{ opacity:.4; }
+  .hero-gallery::after{ background: linear-gradient(180deg, rgba(4,7,13,.55) 0%, rgba(4,7,13,.3) 35%, rgba(4,7,13,.6) 100%); }
 }
 
 /* -------------------------------- Intro / split ---------------------------- */
@@ -609,6 +621,10 @@ main{ display:block; }
 }
 .media-badge .num{ font-family:var(--font-mono); font-size:2rem; color:var(--gold); font-weight:700; }
 .media-badge small{ display:block; font-size:.72rem; letter-spacing:.08em; text-transform:uppercase; color:rgba(255,255,255,.65); max-width:12ch; }
+@media (max-width:600px){
+  .media-badge{ left:.75rem; bottom:.75rem; padding:1rem 1.2rem; gap:.7rem; }
+  .media-badge .num{ font-size:1.6rem; }
+}
 
 .split-body h2{ font-size: clamp(1.9rem,4vw,2.7rem); margin-bottom:1.1rem; }
 .split-body p{ color: var(--ink-soft); margin-bottom:1.1rem; max-width:56ch; }
@@ -901,7 +917,7 @@ main{ display:block; }
 .footer-brand p{ font-size:.92rem; max-width:32ch; margin-bottom:1.4rem; }
 .footer-social{ display:flex; gap:.8rem; }
 .footer-social a{
-  width:38px; height:38px; border-radius:50%; border:1px solid rgba(255,255,255,.18);
+  width:42px; height:42px; border-radius:50%; border:1px solid rgba(255,255,255,.18);
   display:flex; align-items:center; justify-content:center; transition: all .3s var(--ease);
 }
 .footer-social a:hover{ background:var(--gold); border-color:var(--gold); color:var(--navy-deep); transform:translateY(-3px); }
@@ -1021,7 +1037,7 @@ body.is-loading{ overflow:hidden; }
 }
 
 @media (max-width:640px){
-  .ph-item img{ opacity:.2; }
+  .page-hero-gallery::after{ background: linear-gradient(180deg, rgba(4,7,13,.55) 0%, rgba(4,7,13,.3) 35%, rgba(4,7,13,.6) 100%); }
 }
 
 /* -------------------------------- Misc utility ------------------------------------- */
