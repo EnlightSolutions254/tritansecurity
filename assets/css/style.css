@@ -56,6 +56,8 @@
 html{
   scroll-behavior: smooth;
   -webkit-text-size-adjust: 100%;
+  overflow-x: hidden;
+  width: 100%;
 }
 @media (prefers-reduced-motion: reduce){
   html{ scroll-behavior: auto; }
@@ -839,6 +841,8 @@ main{ display:block; }
 }
 @media (max-width:900px){ .contact-grid{ grid-template-columns:1fr; } }
 .contact-cards{ display:grid; gap:1.1rem; align-content:start; }
+.contact-cards--row{ grid-template-columns:repeat(3,1fr); gap:1.2rem; }
+@media (max-width:760px){ .contact-cards--row{ grid-template-columns:1fr; } }
 .contact-card{
   display:flex; gap:1rem; align-items:flex-start;
   padding:1.5rem; border-radius: var(--radius); border:1px solid var(--line);
