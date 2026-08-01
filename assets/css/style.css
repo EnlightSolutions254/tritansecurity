@@ -914,7 +914,28 @@ main{ display:block; }
   padding-bottom: 3rem; border-bottom: 1px solid rgba(255,255,255,.1);
 }
 @media (max-width:900px){ .footer-grid{ grid-template-columns: 1fr 1fr; } }
-@media (max-width:560px){ .footer-grid{ grid-template-columns: 1fr; } }
+@media (max-width:560px){
+  .footer-grid{
+    grid-template-columns: 1fr 1fr;
+    grid-template-areas:
+      "brand brand"
+      "col1 col2"
+      "office office";
+    text-align:center;
+    row-gap: 2.2rem;
+  }
+  .footer-grid > *:nth-child(1){ grid-area: brand; }
+  .footer-grid > *:nth-child(2){ grid-area: col1; }
+  .footer-grid > *:nth-child(3){ grid-area: col2; }
+  .footer-grid > *:nth-child(4){ grid-area: office; }
+
+  .footer-logo{ justify-content:center; }
+  .footer-brand p{ margin-inline:auto; }
+  .footer-social{ justify-content:center; }
+  .footer-col ul{ justify-items:center; }
+  .footer-col .fc-item{ justify-content:center; text-align:left; }
+  .footer-bottom{ justify-content:center; text-align:center; }
+}
 .footer-logo{ display:flex; align-items:center; gap:.75rem; margin-bottom:1.2rem; }
 .footer-logo img{ height:48px; width:auto; }
 .footer-logo .brand-text strong{ color: var(--white); }
