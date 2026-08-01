@@ -490,12 +490,11 @@ main{ display:block; }
   position:absolute; inset:0; z-index:0; pointer-events:none;
   overflow:hidden;
 }
-.hero-gallery::after{ /* scrim so copy stays legible over the photography */
+.hero-gallery::after{ /* light scrim, just enough so copy stays legible over the photography */
   content:"";
   position:absolute; inset:0;
   background:
-    linear-gradient(100deg, rgba(4,7,13,.94) 0%, rgba(4,7,13,.82) 32%, rgba(4,7,13,.55) 60%, rgba(4,7,13,.32) 100%),
-    linear-gradient(0deg, rgba(4,7,13,.55), transparent 40%);
+    linear-gradient(180deg, rgba(4,7,13,.35) 0%, rgba(4,7,13,.15) 35%, rgba(4,7,13,.4) 100%);
   z-index:1;
 }
 .hg-item{
@@ -507,8 +506,7 @@ main{ display:block; }
 }
 .hg-item img{
   width:100%; height:100%; object-fit:cover; display:block;
-  mix-blend-mode: screen;
-  opacity:.28;
+  opacity:1;
   filter: saturate(1.05);
   animation: hgZoom var(--hg-zdur,30s) ease-in-out infinite;
   animation-delay: var(--hg-delay,0s);
@@ -993,8 +991,7 @@ body.is-loading{ overflow:hidden; }
   content:"";
   position:absolute; inset:0;
   background:
-    linear-gradient(100deg, rgba(4,7,13,.94) 0%, rgba(4,7,13,.78) 38%, rgba(4,7,13,.45) 70%, rgba(4,7,13,.28) 100%),
-    linear-gradient(0deg, rgba(4,7,13,.5), transparent 45%);
+    linear-gradient(180deg, rgba(4,7,13,.35) 0%, rgba(4,7,13,.15) 35%, rgba(4,7,13,.4) 100%);
   z-index:1;
 }
 .ph-item{
@@ -1006,8 +1003,7 @@ body.is-loading{ overflow:hidden; }
 }
 .ph-item img{
   width:100%; height:100%; object-fit:cover; display:block;
-  mix-blend-mode: screen;
-  opacity:.25;
+  opacity:1;
   animation: hgZoom var(--ph-zdur,24s) ease-in-out infinite;
   animation-delay: var(--ph-delay,0s);
 }
