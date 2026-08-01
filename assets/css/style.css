@@ -895,7 +895,9 @@ main{ display:block; }
 }
 @media (max-width:900px){ .footer-grid{ grid-template-columns: 1fr 1fr; } }
 @media (max-width:560px){ .footer-grid{ grid-template-columns: 1fr; } }
-.footer-brand img{ height:52px; margin-bottom:1.2rem; }
+.footer-logo{ display:flex; align-items:center; gap:.75rem; margin-bottom:1.2rem; }
+.footer-logo img{ height:48px; width:auto; }
+.footer-logo .brand-text strong{ color: var(--white); }
 .footer-brand p{ font-size:.92rem; max-width:32ch; margin-bottom:1.4rem; }
 .footer-social{ display:flex; gap:.8rem; }
 .footer-social a{
